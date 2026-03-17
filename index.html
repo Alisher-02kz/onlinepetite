@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мой онлайн-магазин</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Онлайн-магазин</h1>
+      <p>Выберите товары, добавьте в корзину и отправьте заказ</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- Каталог -->
+    <section class="catalog-section">
+      <div class="section-title">
+        <h2>Каталог товаров</h2>
+      </div>
+      <div id="products" class="products-grid"></div>
+    </section>
+
+    <!-- Корзина -->
+    <aside class="cart-section">
+      <div class="cart-box">
+        <h2>Корзина</h2>
+        <div id="cartItems" class="cart-items">
+          <p class="empty-text">Корзина пока пустая</p>
+        </div>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Товаров:</span>
+            <strong id="cartCount">0</strong>
+          </div>
+          <div class="summary-row total">
+            <span>Итого:</span>
+            <strong id="cartTotal">0 ₸</strong>
+          </div>
+        </div>
+
+        <button id="clearCartBtn" class="btn btn-outline" type="button">
+          Очистить корзину
+        </button>
+      </div>
+
+      <div class="checkout-box">
+        <h2>Оформление заказа</h2>
+
+        <!--
+          FormSubmit: отправка формы на email без backend.
+          Замени YOUR_EMAIL@example.com на свой email.
+        -->
+        <form
+          id="checkoutForm"
+          action="https://formsubmit.co/YOUR_EMAIL@example.com"
+          method="POST"
+_subject" value="Новый заказ с сайта" />
+          <input type="hidden" name="_next" value="https://example.com/thanks.html" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <!-- Данные клиента -->
+          <div class="form-group">
+            <label for="customerName">Имя</label>
+            <input type="text" id="customerName" name="Имя" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">Телефон</label>
+            <input type="text" id="customerPhone" name="Телефон" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customerEmail">Email</label>
+            <input type="email" id="customerEmail" name="Email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="customerAddress">Адрес доставки</label>
+            <textarea id="customerAddress" name="Адрес доставки" rows="3" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="customerComment">Комментарий</label>
+            <textarea id="customerComment" name="Комментарий" rows="3" placeholder="Например: позвонить перед доставкой"></textarea>
+          </div>
+
+          <!-- Скрытые поля с заказом -->
+          <textarea id="orderData" name="Состав заказа" hidden></textarea>
+          <input type="hidden" id="orderTotalField" name="Итого" />
+          <input type="hidden" id="orderCountField" name="Количество товаров" />
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Отправить заказ
+          </button>
+        </form>
+
+        <p class="checkout-note">
+          После первой тестовой отправки FormSubmit попросит подтвердить email. 
+          Затем заказы будут приходить на почту.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
